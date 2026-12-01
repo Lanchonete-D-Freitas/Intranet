@@ -1,18 +1,5 @@
-/* Cabeçalho compartilhado com a home: mantém a barra azul-marinho. */
-header {
-    justify-content: space-between;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background-color: var(--cor-primaria);
-    color: white;
-    margin: 0;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
+/* O header compartilhado (#header-home em dashboard.css) define altura, espaçamento,
+   zonas e sombra. Aqui ficam apenas os ajustes das páginas de autenticação. */
 
 /* Páginas de autenticação usam os mesmos tokens e componentes do painel. */
 #body_login {
@@ -54,7 +41,8 @@ header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 7px 16px;
+    height: 36px;
+    padding: 0 16px;
     border-radius: 30px;
     font-size: 14px;
     font-weight: 600;
