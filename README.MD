@@ -106,7 +106,7 @@ intranet/
 │
 ├── frontend/
 │   │
-│   ├── css/
+│   ├── styles/
 │   │   ├── dashboard.css
 │   │   ├── gestao-pedidos.css
 │   │   ├── home.css
@@ -124,7 +124,7 @@ intranet/
 │   │
 │   ├── imagens/
 │   │
-│   └── js/
+│   └── scripts/
 │
 └── readme.txt
 ```
@@ -133,7 +133,7 @@ intranet/
 
 ## 🗂️ Organização das pastas
 
-### 🎨 `frontend/css/`
+### 🎨 `frontend/styles/`
 
 Contém os arquivos responsáveis pela estilização das páginas do sistema.
 
@@ -155,7 +155,7 @@ Contém as páginas HTML da aplicação.
 - `pedidos.html` → consulta e gerenciamento de pedidos
 - `perfil.html` → perfil do usuário
 
-### ⚡ `frontend/js/`
+### ⚡ `frontend/scripts/`
 
 Diretório destinado aos scripts JavaScript responsáveis pelas interações e funcionalidades do sistema.
 

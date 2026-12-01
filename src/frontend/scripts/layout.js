@@ -87,7 +87,10 @@ export function montarLayout(root, store, acoes) {
         }
     });
 
-    root.querySelector('#botao-novo-pedido').addEventListener('click', acoes.abrirNovoPedido);
+    const botaoNovoPedido = root.querySelector('#botao-novo-pedido');
+    if (botaoNovoPedido) {
+        botaoNovoPedido.addEventListener('click', acoes.abrirNovoPedido);
+    }
 
     const aoPesquisar = (evento) => acoes.definirBusca(evento.target.value);
     pesquisaGlobal.addEventListener('input', aoPesquisar);
