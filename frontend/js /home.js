@@ -151,6 +151,10 @@ function init() {
     montarPedidos(root, store, acoes);
     montarOperacoes(root, store, acoes);
 
+    root.querySelector('#estoque .cabecalho-estoque-link')?.addEventListener('dblclick', () => {
+        window.location.href = 'estoque.html';
+    });
+
     const chavesFiltro = ['periodo', 'status', 'busca', 'pagina'];
     store.assinar((estado, patch) => {
         const alterouPagina = 'pagina' in patch;

@@ -307,3 +307,15 @@ body {
     color: #16213E;
     font-family: "Outfit", "Segoe UI", sans-serif;
 }
+
+#estoque .cabecalho-estoque-link {
+    cursor: pointer;
+    border-radius: 8px;
+    margin: -8px -8px 0;
+    padding: 8px 8px 14px;
+    transition: background-color 0.2s ease;
+}
+
+#estoque .cabecalho-estoque-link:hover {
+    background-color: rgba(229, 196, 107, 0.12);
+}

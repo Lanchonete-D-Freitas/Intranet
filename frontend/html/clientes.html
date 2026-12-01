@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Clientes | Lanchonete D'Freitas</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/clientes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" type="image/x-icon" href="../imagens/magagu.png">
+</head>
+<body>
+    <div id="app">
+        <div id="dashboard-layout">
+            <div id="sidebar-overlay" class="sidebar-overlay" hidden aria-hidden="true"></div>
+
+            <aside id="sidebar" aria-label="Menu principal">
+                <div id="menu">
+                    <nav id="menu-nav">
+                        <button
+                            id="botao-menu"
+                            class="botao-menu"
+                            type="button"
+                            aria-controls="menu-nav"
+                            aria-expanded="false"
+                            aria-label="Expandir menu"
+                        >
+                            <i id="sandwich" class="fa-solid fa-bars" aria-hidden="true"></i>
+                        </button>
+                        <div class="marca-sidebar">
+                            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                            <span>Lanchonete D'Freitas</span>
+                        </div>
+                        <ul id="ul_">
+                            <li>
+                                <a href="home.html" data-item-menu="home" data-tooltip="Home Page" aria-label="Home Page">
+                                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                                    <span>Home Page</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="pedidos.html" data-item-menu="pedidos" data-tooltip="Pedidos" aria-label="Pedidos">
+                                    <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                                    <span>Pedidos</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="estoque.html" data-item-menu="estoque" data-tooltip="Estoque" aria-label="Estoque">
+                                    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                                    <span>Estoque</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="clientes.html" data-item-menu="clientes" data-tooltip="Clientes" aria-label="Clientes" aria-current="page">
+                                    <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                    <span>Clientes</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#vendas" data-item-menu="relatorios" data-tooltip="Relatórios" aria-label="Relatórios">
+                                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+                                    <span>Relatórios</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="config.html" data-item-menu="configuracoes" data-tooltip="Config." aria-label="Config.">
+                                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                                    <span>Config.</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="login.html" data-item-menu="sair" data-tooltip="Sair" aria-label="Sair">
+                                    <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                                    <span>Sair</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <div id="conteudo">
+                <header id="header-home">
+                    <div class="elementos_esquerda">
+                        <span class="marca-header">Lanchonete D'Freitas</span>
+                    </div>
+
+                    <div class="elementos_centrais">
+                        <label class="sr-only" for="pesquisa-global">Pesquisar clientes</label>
+                        <input
+                            class="barra_pesquisa"
+                            id="pesquisa-global"
+                            type="search"
+                            placeholder="Pesquisar (Ctrl+K)"
+                            autocomplete="off"
+                        >
+                        <button id="search" type="button" aria-label="Pesquisar">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="elementos_direita">
+                        <div id="indicador-conexao" class="indicador-conexao" role="status">
+                            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                            <span>Conectado</span>
+                        </div>
+
+                        <div class="area-notificacoes">
+                            <button
+                                id="botao-notificacoes"
+                                class="botao-icone"
+                                type="button"
+                                aria-label="Notificações"
+                                aria-expanded="false"
+                                aria-controls="painel-notificacoes"
+                            >
+                                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                                <span class="badge">0</span>
+                            </button>
+                            <div id="painel-notificacoes" class="painel-notificacoes" hidden>
+                                <strong>Notificações</strong>
+                                <p>Nenhuma notificação disponível.</p>
+                            </div>
+                        </div>
+
+                        <a class="link-perfil" href="perfil.html">
+                            <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                            <span>Olá, usuário</span>
+                        </a>
+                    </div>
+                </header>
+
+                <div class="conteudo-interno">
+                    <div id="view-lista">
+                        <div id="dashboard-header" class="dashboard-header">
+                            <div>
+                                <h1>Gestão de Clientes</h1>
+                                <p>Cadastro, consulta e gerenciamento dos clientes.</p>
+                            </div>
+                            <div class="linha-acoes">
+                                <button id="botao-novo-pedido" class="botao botao-destaque" type="button">
+                                    <i class="fa-solid fa-plus" aria-hidden="true"></i> Novo Cliente
+                                </button>
+                            </div>
+                        </div>
+
+                        <main id="main-clientes">
+                            <section id="metricas" aria-label="Indicadores de clientes"></section>
+
+                            <section id="filtros" class="cartao" aria-labelledby="titulo-filtros">
+                                <div class="cartao-cabecalho">
+                                    <div>
+                                        <h2 id="titulo-filtros">Pesquisa e filtros</h2>
+                                        <p>Encontre clientes por nome, telefone, CPF/CNPJ ou status.</p>
+                                    </div>
+                                </div>
+                                <div class="cartao-corpo grade-filtros">
+                                    <div class="campo-grupo campo-busca">
+                                        <label for="busca-clientes">Pesquisar</label>
+                                        <input
+                                            id="busca-clientes"
+                                            class="campo"
+                                            type="search"
+                                            placeholder="Nome, telefone ou CPF/CNPJ"
+                                            autocomplete="off"
+                                        >
+                                    </div>
+
+                                    <div class="campo-grupo">
+                                        <label for="filtro-status-entrega">Status de entrega</label>
+                                        <select id="filtro-status-entrega" class="campo">
+                                            <option value="todos">Todos os status</option>
+                                            <option value="Ativo">Ativo</option>
+                                            <option value="Inativo">Inativo</option>
+                                            <option value="Pendente">Pendente</option>
+                                        </select>
+                                    </div>
+
+                                    <button id="btn-limpar-filtros" class="botao botao-secundario" type="button">
+                                        <i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpar filtros
+                                    </button>
+                                </div>
+                            </section>
+
+                            <section id="lista-clientes" class="cartao" aria-labelledby="titulo-lista-clientes">
+                                <div class="cartao-cabecalho">
+                                    <div>
+                                        <h2 id="titulo-lista-clientes">Clientes</h2>
+                                        <p id="resumo-lista-clientes">Nenhum cliente carregado.</p>
+                                    </div>
+                                </div>
+
+                                <div class="cartao-corpo">
+                                    <div id="area-tabela" class="tabela-responsiva">
+                                        <table class="tabela">
+                                            <caption class="sr-only">Clientes cadastrados</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Nome do cliente</th>
+                                                    <th scope="col">Telefone</th>
+                                                    <th scope="col">Endereço de entrega</th>
+                                                    <th scope="col">CPF/CNPJ</th>
+                                                    <th scope="col">Status de entrega</th>
+                                                    <th scope="col"><span class="sr-only">Ações</span></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="linhas-clientes"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="estado-tabela"></div>
+                                </div>
+                            </section>
+                        </main>
+                    </div>
+
+                    <div id="view-cadastro" hidden>
+                        <div class="dashboard-header">
+                            <div>
+                                <div class="breadcrumb">
+                                    <button type="button" id="btn-voltar-lista" class="breadcrumb-voltar">
+                                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Clientes
+                                    </button>
+                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                    <span id="breadcrumb-atual">Novo Cliente</span>
+                                </div>
+                                <h1 id="titulo-cadastro">Cadastrar Novo Cliente</h1>
+                                <p id="descricao-cadastro">Preencha as informações para adicionar um novo cliente ao sistema.</p>
+                            </div>
+                        </div>
+
+                        <main id="main-cadastro-cliente">
+                            <section class="cartao" aria-labelledby="titulo-form-cliente">
+                                <div class="cartao-cabecalho">
+                                    <div>
+                                        <h2 id="titulo-form-cliente">Dados do cliente</h2>
+                                        <p>Campos marcados são obrigatórios.</p>
+                                    </div>
+                                </div>
+                                <div class="cartao-corpo">
+                                    <form id="form-cliente" novalidate>
+                                        <div class="grade-formulario grade-formulario-cliente">
+                                            <div class="campo-grupo campo-largo">
+                                                <label for="nome_cliente">Nome do Cliente <span class="campo-obrigatorio">*</span></label>
+                                                <input id="nome_cliente" name="nome_cliente" class="campo" type="text" autocomplete="name" required>
+                                            </div>
+
+                                            <div class="campo-grupo">
+                                                <label for="telefoneCliente">Telefone <span class="campo-obrigatorio">*</span></label>
+                                                <input id="telefoneCliente" name="telefoneCliente" class="campo" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+                                            </div>
+
+                                            <div class="campo-grupo">
+                                                <label for="cpf_cnpj">CPF/CNPJ <span class="campo-obrigatorio">*</span></label>
+                                                <input id="cpf_cnpj" name="cpf_cnpj" class="campo" type="text" inputmode="numeric" placeholder="000.000.000-00 ou 00.000.000/0000-00" required>
+                                            </div>
+
+                                            <div class="campo-grupo campo-largo">
+                                                <label for="enderecoEntrega">Endereço de Entrega <span class="campo-obrigatorio">*</span></label>
+                                                <input id="enderecoEntrega" name="enderecoEntrega" class="campo" type="text" autocomplete="street-address" placeholder="Rua, número, bairro, cidade - UF" required>
+                                            </div>
+
+                                            <div class="campo-grupo">
+                                                <label for="statusEntrega">Status de Entrega <span class="campo-obrigatorio">*</span></label>
+                                                <select id="statusEntrega" name="statusEntrega" class="campo" required>
+                                                    <option value="Ativo">Ativo</option>
+                                                    <option value="Inativo">Inativo</option>
+                                                    <option value="Pendente">Pendente</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div id="erros-form-cliente" class="erros-formulario" aria-live="polite"></div>
+
+                                        <div class="acoes-formulario">
+                                            <button type="button" id="btn-cancelar-cliente" class="botao botao-secundario">Cancelar</button>
+                                            <button type="submit" id="btn-salvar-cliente" class="botao botao-destaque">
+                                                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar Cliente
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </section>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="noscript-mensagem">É necessário habilitar o JavaScript para utilizar o painel.</p>
+    </noscript>
+
+    <script type="module" src="../js /clientes/clientes.js"></script>
+</body>
+</html>

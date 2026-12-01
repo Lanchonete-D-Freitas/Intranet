@@ -122,19 +122,25 @@ export function montarOperacoes(root, store, acoes) {
     const logistica = root.querySelector('#painel-logistica');
 
     function renderizar() {
-        renderizarEstoque(estoque, store.obter(), acoes);
-        renderizarLogistica(logistica, store.obter(), acoes);
+        if (estoque) {
+            renderizarEstoque(estoque, store.obter(), acoes);
+        }
+        if (logistica) {
+            renderizarLogistica(logistica, store.obter(), acoes);
+        }
     }
 
-    estoque.addEventListener('click', async (evento) => {
-        const botao = evento.target.closest('[data-reposicao]');
-        if (!botao || !window.confirm(MENSAGENS.confirmarReposicao)) {
-            return;
-        }
+    if (estoque) {
+        estoque.addEventListener('click', async (evento) => {
+            const botao = evento.target.closest('[data-reposicao]');
+            if (!botao || !window.confirm(MENSAGENS.confirmarReposicao)) {
+                return;
+            }
 
-        botao.disabled = true;
-        await acoes.solicitarReposicao(botao.dataset.reposicao);
-    });
+            botao.disabled = true;
+            await acoes.solicitarReposicao(botao.dataset.reposicao);
+        });
+    }
 
     store.assinar((estado, patch) => {
         if ('estoque' in patch || 'logistica' in patch || 'carregando' in patch || 'erros' in patch) {
