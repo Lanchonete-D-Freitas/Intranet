@@ -59,7 +59,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="#vendas" data-item-menu="relatorios" data-tooltip="Relatórios" aria-label="Relatórios">
+                                <a href="relatorios.html" data-item-menu="relatorios" data-tooltip="Relatórios" aria-label="Relatórios">
                                     <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
                                     <span>Relatórios</span>
                                 </a>
@@ -506,6 +506,7 @@
                                                     <option value="dashboard" selected>Visão geral</option>
                                                     <option value="pedidos">Pedidos</option>
                                                     <option value="novo-pedido">Novo pedido</option>
+                                                    <option value="relatorios">Relatórios</option>
                                                 </select>
                                             </div>
                                             <div class="linha-config">
@@ -519,42 +520,7 @@
                                     </div>
                                 </div>
 
-                                <div class="cartao">
-                                    <div class="cartao-cabecalho">
-                                        <div>
-                                            <h2>Localização e Formatação</h2>
-                                            <p>Padrões regionais demonstrativos.</p>
-                                        </div>
-                                    </div>
-                                    <div class="cartao-corpo">
-                                        <div class="config-linha-campos">
-                                            <div class="campo-grupo">
-                                                <label for="fuso-horario">Fuso horário</label>
-                                                <select id="fuso-horario" class="campo" data-preferencia>
-                                                    <option value="America/Sao_Paulo" selected>America/Sao_Paulo (UTC-03:00)</option>
-                                                    <option value="America/Manaus">America/Manaus (UTC-04:00)</option>
-                                                    <option value="UTC">UTC</option>
-                                                </select>
-                                            </div>
-                                            <div class="campo-grupo">
-                                                <label for="formato-data">Formato de data</label>
-                                                <select id="formato-data" class="campo" data-preferencia>
-                                                    <option value="ddmmaaaa" selected>DD/MM/AAAA</option>
-                                                    <option value="aaaammdd">AAAA-MM-DD</option>
-                                                    <option value="mmddaaaa">MM/DD/AAAA</option>
-                                                </select>
-                                            </div>
-                                            <div class="campo-grupo">
-                                                <label for="moeda">Moeda</label>
-                                                <select id="moeda" class="campo" data-preferencia>
-                                                    <option value="BRL" selected>Real (BRL)</option>
-                                                    <option value="USD">Dólar (USD)</option>
-                                                    <option value="EUR">Euro (EUR)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                
                             </section>
 
                             <section id="painel-notificacoes-config" class="painel-config" role="tabpanel" aria-labelledby="aba-notificacoes" tabindex="0" hidden>
@@ -1055,6 +1021,6 @@
     <noscript>
         <p class="noscript-mensagem">É necessário habilitar o JavaScript para utilizar as configurações.</p>
     </noscript>
-<script type="module" src="../js /config_js/config.js"></script>
+<script type="module" src="../js/config_js/config.js"></script>
 </body>
 </html>

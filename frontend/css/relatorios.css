@@ -1,0 +1,128 @@
+.acoes-relatorio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.nota-consolidado {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: rgba(229, 196, 107, 0.28);
+    color: var(--cor-primaria);
+    font-weight: 500;
+}
+
+#main-relatorios #metricas {
+    margin-top: 20px;
+}
+
+.valor-negativo {
+    color: var(--cor-erro);
+}
+
+.estado-texto {
+    margin: 0;
+    color: var(--cor-texto-suave);
+}
+
+.legenda-grafico {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--cor-texto-suave);
+}
+
+.amostra {
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin-right: 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.amostra-ganhos {
+    background-color: var(--cor-destaque);
+}
+
+.amostra-gastos {
+    background-color: var(--cor-erro);
+}
+
+.grafico-linha-gastos {
+    stroke: var(--cor-erro);
+}
+
+.grafico-ponto-gasto {
+    fill: var(--cor-erro);
+    stroke: #ffffff;
+}
+
+.barra-progresso span.barra-dinheiro {
+    background-color: #256b45;
+}
+
+.barra-progresso span.barra-pix {
+    background-color: #1d5f8a;
+}
+
+.barra-progresso span.barra-credito {
+    background-color: #16213E;
+}
+
+.barra-progresso span.barra-debito {
+    background-color: #8a6100;
+}
+
+.barra-progresso span.barra-delivery {
+    background-color: #a52a22;
+}
+
+.linha-selecionada {
+    background-color: rgba(229, 196, 107, 0.28);
+}
+
+#tabela-diarios .tabela tfoot th {
+    border-top: 2px solid var(--cor-primaria);
+    border-bottom: none;
+}
+
+.item-canal-info .etiqueta {
+    margin-left: 6px;
+}
+
+@media (max-width: 900px) {
+    .acoes-relatorio {
+        justify-content: flex-start;
+    }
+}
+
+@media print {
+    #sidebar,
+    #header-home,
+    .acoes-relatorio,
+    .sidebar-overlay,
+    .noscript-mensagem {
+        display: none !important;
+    }
+
+    #conteudo {
+        margin-left: 0;
+    }
+
+    #dashboard-layout,
+    #dashboard-layout.menu-expandido {
+        --largura-sidebar: 0px;
+    }
+
+    body,
+    .cartao {
+        background: white;
+        box-shadow: none;
+    }
+}

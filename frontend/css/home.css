@@ -136,6 +136,41 @@
     margin-top: 10vw;
 }
 
+.elementos_centrais {
+    display: flex;
+    margin: 0 auto;
+    margin-top: 5px; 
+    margin-bottom: 5px;  
+}
+
+.elementos_direita {
+    display: flex;
+    align-items: center;
+}
+
+.elementos_direita > a {
+    color: black;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+#search {
+    width: 3vw;
+    background-color: #333; 
+    border: 1px solid #333;
+    border-radius: 0px 100px 100px 0px; 
+    padding: 0px 15px;
+}
+
+.barra_pesquisa {
+    width: 40vw;
+    background-color: white;
+    border: 1px solid #333;
+    border-radius: 100px 0px 0px 100px; 
+    padding: 0px 15px; 
+}
+
 input:focus {
     outline: none;
 }
@@ -230,6 +265,32 @@ body {
 #menu nav li > a[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+#header-home {
+    position: sticky;
+    top: 0;
+    min-height: 64px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    z-index: 900;
+}
+
+.marca-header {
+    color: #16213E;
+    font-size: 18px;
+    font-weight: 600;
+    margin-left: 56px;
+    white-space: nowrap;
+}
+
+#search {
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
 }
 
 .conteudo-interno {
