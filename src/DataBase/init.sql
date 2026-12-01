@@ -3,7 +3,7 @@
 
 CREATE DATABASE lanchonete_dfreitas;
 USE lanchonete_dfreitas;
-
+.m,ø
 CREATE TABLE Categoria(
     id_categoria INT PRIMARY KEY IDENTITY(1,1),
     ctg_nome VARCHAR (50),
