@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Layout da aplicação autenticada
+   Estrutura base (sidebar, conteúdo e estado de carregamento) compartilhada
+   por todas as páginas internas. Não inclui estilos de páginas específicas.
+   ========================================================================== */
+
+#dashboard-layout,
+#dashboard-layout * {
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Ícones Font Awesome precisam manter a família de fonte própria. */
+#dashboard-layout,
+#dashboard-layout *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands) {
+    font-family: "Outfit", "Segoe UI", sans-serif;
+}
+
+#dashboard-layout h1,
+#dashboard-layout h2,
+#dashboard-layout h3 {
+    margin: 0;
+    color: var(--cor-primaria);
+}
+
+#dashboard-layout h1 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+#dashboard-layout h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#dashboard-layout h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+#dashboard-layout p {
+    margin: 4px 0 0;
+    color: var(--cor-texto-suave);
+}
+
+#dashboard-layout :focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Estrutura do painel
+   -------------------------------------------------------------------------- */
+
+#dashboard-layout {
+    --largura-sidebar: 72px;
+    min-height: 100vh;
+}
+
+#dashboard-layout.menu-expandido {
+    --largura-sidebar: 268px;
+}
+
+#conteudo {
+    min-height: 100vh;
+    margin-left: var(--largura-sidebar);
+    transition: margin-left 0.25s ease;
+}
+
+.conteudo-interno {
+    padding: 24px 28px 40px;
+}
+
+.app-carregando,
+.noscript-mensagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100vh;
+    color: var(--cor-primaria);
+    font-family: "Outfit", "Segoe UI", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar e menu
+   -------------------------------------------------------------------------- */
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--largura-sidebar);
+    background-color: var(--cor-primaria);
+    border-radius: 0 0 18px 0;
+    box-shadow: 3px 0 12px rgba(0, 0, 0, 0.2);
+    z-index: 950;
+    transition: width 0.25s ease;
+}
+
+#menu {
+    position: fixed;
+    top: 14px;
+    left: 12px;
+    z-index: 1000;
+}
+
+#menu nav {
+    position: relative;
+    width: calc(var(--largura-sidebar) - 24px);
+    padding: 0;
+    transition: width 0.25s ease;
+}
+
+#menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    list-style: none;
+    padding: 14px 0 0;
+    margin: 0;
+}
+
+#menu li {
+    list-style: none;
+    width: 100%;
+    padding: 0;
+}
+
+#menu li > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#menu li > a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--cor-destaque);
+}
+
+#menu nav:not(.expandido) li > a {
+    justify-content: center;
+    gap: 0;
+    padding: 10px 0;
+}
+
+#menu a > span {
+    display: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#menu nav.expandido a > span {
+    display: inline-block;
+}
+
+#menu nav.expandido li:not(:last-child) {
+    border-bottom: dashed 1px #57565c;
+}
+
+#menu nav li > a[aria-current="page"] {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
+
+#menu nav li > a[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#menu nav:not(.expandido) li > a[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    padding: 6px 10px;
+    border-radius: 10px;
+    background-color: var(--cor-primaria);
+    box-shadow: 2px 2px 5px #333;
+    color: #ffffff;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-4px, -50%);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 1100;
+}
+
+#menu nav:not(.expandido) li > a:hover::after,
+#menu nav:not(.expandido) li > a:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+/* Botão sanduíche */
+.botao-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--cor-destaque);
+    cursor: pointer;
+}
+
+#menu nav:not(.expandido) .botao-menu {
+    margin: 0 auto;
+}
+
+.botao-menu:hover {
+    background-color: rgba(229, 196, 107, 0.2);
+}
+
+#sandwich {
+    display: block;
+    color: var(--cor-destaque);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.25s ease, color 0.2s ease;
+}
+
+#menu nav.expandido #sandwich {
+    color: var(--cor-destaque);
+    transform: rotate(90deg);
+}
+
+/* Marca exibida apenas com o menu expandido */
+.marca-sidebar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px 14px;
+    border-bottom: dashed 1px #57565c;
+    color: #ffffff;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+#menu nav.expandido .marca-sidebar {
+    display: flex;
+}
+
+.marca-sidebar i {
+    color: var(--cor-destaque);
+}
+
+.marca-sidebar span {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* Overlay do menu em telas pequenas */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(22, 33, 62, 0.45);
+    z-index: 940;
+    animation: surgir-overlay 0.2s ease;
+}
+
+@keyframes surgir-overlay {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    #dashboard-layout,
+    #dashboard-layout.menu-expandido {
+        --largura-sidebar: 56px;
+    }
+
+    #menu {
+        left: 8px;
+    }
+
+    #menu nav {
+        width: 40px;
+    }
+
+    #menu nav.expandido {
+        width: 200px;
+        padding: 8px;
+        background-color: var(--cor-primaria);
+        border-radius: 12px;
+        box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    #menu nav:not(.expandido) .botao-menu {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #dashboard-layout *,
+    #dashboard-layout *::before,
+    #dashboard-layout *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

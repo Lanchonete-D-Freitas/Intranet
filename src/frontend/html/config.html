@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações | Lanchonete D'Freitas</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/layouts/app-layout.css">
+    <link rel="stylesheet" href="../styles/layouts/app-header.css">
+    <link rel="stylesheet" href="../styles/layouts/page-layout.css">
+    <link rel="stylesheet" href="../styles/components/buttons.css">
+    <link rel="stylesheet" href="../styles/components/forms.css">
+    <link rel="stylesheet" href="../styles/components/cards.css">
+    <link rel="stylesheet" href="../styles/components/lists.css">
+    <link rel="stylesheet" href="../styles/components/tables.css">
+    <link rel="stylesheet" href="../styles/components/badges.css">
+    <link rel="stylesheet" href="../styles/components/alerts.css">
+    <link rel="stylesheet" href="../styles/components/states.css">
+    <link rel="stylesheet" href="../styles/components/modals.css">
+    <link rel="stylesheet" href="../styles/components/charts.css">
+    <link rel="stylesheet" href="../styles/pages/config.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" type="image/x-icon" href="../assets/imagens/magagu.png">
+</head>
+<body>
+    <div id="app">
+        <div id="dashboard-layout">
+            <div id="sidebar-overlay" class="sidebar-overlay" hidden aria-hidden="true"></div>
+
+            <aside id="sidebar" aria-label="Menu principal">
+                <div id="menu">
+                    <nav id="menu-nav">
+                        <button
+                            id="botao-menu"
+                            class="botao-menu"
+                            type="button"
+                            aria-controls="menu-nav"
+                            aria-expanded="false"
+                            aria-label="Expandir menu"
+                        >
+                            <i id="sandwich" class="fa-solid fa-bars" aria-hidden="true"></i>
+                        </button>
+                        <div class="marca-sidebar">
+                            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                            <span>Lanchonete D'Freitas</span>
+                        </div>
+                        <ul id="ul_">
+                            <li>
+                                <a href="home.html" data-item-menu="home" data-tooltip="Home Page" aria-label="Home Page">
+                                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                                    <span>Home Page</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="pedidos.html" data-item-menu="pedidos" data-tooltip="Pedidos" aria-label="Pedidos">
+                                    <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                                    <span>Pedidos</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="estoque.html" data-item-menu="estoque" data-tooltip="Estoque" aria-label="Estoque">
+                                    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                                    <span>Estoque</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="clientes.html" data-item-menu="clientes" data-tooltip="Clientes" aria-label="Clientes">
+                                    <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                    <span>Clientes</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="relatorios.html" data-item-menu="relatorios" data-tooltip="Relatórios" aria-label="Relatórios">
+                                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+                                    <span>Relatórios</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="config.html" data-item-menu="configuracoes" data-tooltip="Config." aria-label="Config." aria-current="page">
+                                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                                    <span>Config.</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="login.html" data-item-menu="sair" data-tooltip="Sair" aria-label="Sair">
+                                    <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                                    <span>Sair</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <div id="conteudo">
+                <header id="header-home">
+                    <div class="elementos_esquerda">
+                        <span class="marca-header">Lanchonete D'Freitas</span>
+                    </div>
+
+                    <div class="elementos_centrais">
+                        <label class="sr-only" for="pesquisa-global">Pesquisar seções de configuração</label>
+                        <input
+                            class="barra_pesquisa"
+                            id="pesquisa-global"
+                            type="search"
+                            placeholder="Pesquisar seções (Ctrl+K)"
+                            autocomplete="off"
+                        >
+                        <button id="search" type="button" aria-label="Pesquisar">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="elementos_direita">
+                        <div id="indicador-conexao" class="indicador-conexao" role="status">
+                            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                            <span>Conectado</span>
+                        </div>
+
+                        <div class="area-notificacoes">
+                            <button
+                                id="botao-notificacoes"
+                                class="botao-icone"
+                                type="button"
+                                aria-label="Notificações"
+                                aria-expanded="false"
+                                aria-controls="painel-notificacoes"
+                            >
+                                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                                <span class="badge">0</span>
+                            </button>
+                            <div id="painel-notificacoes" class="painel-notificacoes" hidden>
+                                <strong>Notificações</strong>
+                                <p>Nenhuma notificação disponível.</p>
+                            </div>
+                        </div>
+
+                        <a class="link-perfil" href="perfil.html">
+                            <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                            <span>Olá, usuário</span>
+                        </a>
+                    </div>
+                </header>
+
+                <div class="conteudo-interno">
+                    <div id="dashboard-header" class="dashboard-header">
+                        <div>
+                            <h1>Configurações</h1>
+                            <p>Perfil, preferências e regras da operação.</p>
+                        </div>
+                    </div>
+
+                    <main id="config-page">
+                        <div class="config-layout">
+                            <aside id="config-nav" class="cartao config-nav" aria-label="Seções de configuração">
+                                <nav id="config-opcoes" aria-label="Seções de configuração">
+                                    <a class="aba-config" href="config/perfil-conta.html">
+                                        <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+                                        <span><strong>Perfil e Conta</strong><small>Dados, senha e sessões</small></span>
+                                    </a>
+                                    <a class="aba-config" href="config/aparencia-usabilidade.html">
+                                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                                        <span><strong>Aparência e Usabilidade</strong><small>Tema, densidade e formatos</small></span>
+                                    </a>
+                                    <a class="aba-config" href="config/notificacoes.html">
+                                        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                                        <span><strong>Notificações</strong><small>Canais, alertas e sons</small></span>
+                                    </a>
+                                    <a class="aba-config" href="config/regras-operacionais.html">
+                                        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                                        <span><strong>Regras Operacionais</strong><small>Pedidos, estoque e descontos</small></span>
+                                    </a>
+                                    <a class="aba-config" href="config/empresa-documentos.html">
+                                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                                        <span><strong>Empresa e Documentos</strong><small>Dados, impressão e pagamentos</small></span>
+                                    </a>
+                                    <a class="aba-config" href="config/usuarios-sistema.html">
+                                        <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                                        <span><strong>Usuários e Sistema</strong><small>Perfis, integrações e auditoria</small></span>
+                                    </a>
+                                </nav>
+                                <p id="config-sem-resultados" class="texto-suave config-sem-resultados" hidden>
+                                    Nenhuma seção encontrada.
+                                </p>
+                                <div class="config-status">
+                                    <strong>Dados locais</strong>
+                                    As alterações desta demonstração ficam apenas neste navegador.
+                                </div>
+                            </aside>
+
+                            <div id="config-conteudo" class="config-conteudo">
+                                <div class="cartao">
+                                    <div class="cartao-cabecalho">
+                                        <div>
+                                            <h2>Central de configurações</h2>
+                                            <p>Escolha uma seção para abrir a página correspondente.</p>
+                                        </div>
+                                        <span class="etiqueta etiqueta-neutro">6 seções</span>
+                                    </div>
+                                    <div class="cartao-corpo">
+                                        <dl class="dados-leitura">
+                                            <div class="dado-item">
+                                                <dt>Seções disponíveis</dt>
+                                                <dd>6</dd>
+                                            </div>
+                                            <div class="dado-item">
+                                                <dt>Armazenamento</dt>
+                                                <dd>Somente neste navegador</dd>
+                                            </div>
+                                            <div class="dado-item">
+                                                <dt>Pesquisa rápida</dt>
+                                                <dd>Ctrl+K</dd>
+                                            </div>
+                                            <div class="dado-item">
+                                                <dt>Navegação</dt>
+                                                <dd>Cada seção em uma página própria</dd>
+                                            </div>
+                                        </dl>
+                                        <p class="texto-suave">
+                                            Selecione uma seção na lista ao lado para editar as preferências correspondentes.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="noscript-mensagem">É necessário habilitar o JavaScript para utilizar as configurações.</p>
+    </noscript>
+    <script type="module" src="../scripts/pages/config/config.js"></script>
+</body>
+</html>

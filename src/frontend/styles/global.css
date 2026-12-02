@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Estilos globais
+   Tokens de design, reset básico, tipografia e utilitários compartilhados por
+   todas as páginas (inclusive autenticação e área logada).
+   ========================================================================== */
+
+:root {
+    --cor-primaria: #16213E;
+    --cor-destaque: #e5c46b;
+    --cor-fundo: #f0f0f0;
+    --cor-texto: #333;
+    --cor-superficie: #ffffff;
+    --cor-borda: #e2e2e2;
+    --cor-texto-suave: #777777;
+    --cor-sucesso: #256b45;
+    --cor-atencao: #8a6100;
+    --cor-erro: #a52a22;
+    --cor-info: #1d5f8a;
+    --raio-cartao: 10px;
+    --sombra-cartao: 0px 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* O atributo hidden sempre vence regras de display dos componentes. */
+[hidden] {
+    display: none !important;
+}
+
+input:focus {
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(146, 141, 141, 0.596);
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    padding-left: 5px;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Utilitários
+   -------------------------------------------------------------------------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.texto-suave {
+    color: var(--cor-texto-suave);
+}
+
+.secao {
+    scroll-margin-top: 88px;
+}
+
+.lista-canais,
+.lista-estoque,
+.lista-servicos,
+.lista-itens-pedido {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Listas e detalhes
+   Listas de itens, canais, estoque, serviços e detalhes de pedido.
+   ========================================================================== */
+
+.item-canal {
+    padding: 10px 0;
+    border-bottom: dashed 1px var(--cor-borda);
+}
+
+.item-canal:last-child {
+    border-bottom: none;
+}
+
+.item-canal-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.item-canal small {
+    color: var(--cor-texto-suave);
+}
+
+.barra-progresso {
+    height: 8px;
+    border-radius: 30px;
+    background-color: #eeeeee;
+    overflow: hidden;
+}
+
+.barra-progresso span {
+    display: block;
+    height: 100%;
+    border-radius: 30px;
+    background-color: var(--cor-destaque);
+}
+
+.item-estoque,
+.item-servico {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: dashed 1px var(--cor-borda);
+}
+
+.item-estoque:last-child,
+.item-servico:last-child {
+    border-bottom: none;
+}
+
+.item-estoque-info,
+.item-servico-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2px;
+}
+
+.item-estoque-info span,
+.item-servico-info span {
+    color: var(--cor-texto-suave);
+}
+
+.estado-estoque-vazio {
+    padding: 18px 0;
+    text-align: center;
+    color: var(--cor-texto-suave);
+}
+
+.resumo-operacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: rgba(229, 196, 107, 0.2);
+    color: var(--cor-primaria);
+    margin-bottom: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Detalhes de pedido
+   -------------------------------------------------------------------------- */
+
+.detalhes-pedido {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.detalhes-pedido div {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--cor-fundo);
+}
+
+.detalhes-pedido dt {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+.detalhes-pedido dd {
+    margin: 4px 0 0;
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+.lista-itens-pedido li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.observacao-pedido {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--cor-fundo);
+}
+
+@media (max-width: 640px) {
+    .detalhes-pedido {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

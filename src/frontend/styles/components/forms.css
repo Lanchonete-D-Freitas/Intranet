@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Formulários e controles
+   Campos, grades de formulário, barras de ações e filtros reutilizáveis.
+   ========================================================================== */
+
+.campo {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+}
+
+.campo::placeholder {
+    color: #999999;
+    font-size: 14px;
+}
+
+.campo-pesquisa {
+    min-width: 190px;
+}
+
+.grade-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo-grupo label {
+    color: var(--cor-primaria);
+    font-weight: 500;
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+.erros-formulario {
+    margin-top: 12px;
+}
+
+.controles-pedidos {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Barras de ações e grades de filtros
+   -------------------------------------------------------------------------- */
+
+.linha-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.grade-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.grade-filtros .campo-busca {
+    grid-column: span 2;
+}
+
+.grade-filtros > .botao {
+    align-self: end;
+    white-space: nowrap;
+}
+
+#registros-por-pagina {
+    width: auto;
+    min-width: 76px;
+}
+
+@media (max-width: 900px) {
+    .grade-filtros .campo-busca {
+        grid-column: auto;
+    }
+
+    .grade-filtros > .botao {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .grade-formulario {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .controles-pedidos,
+    .campo-pesquisa {
+        width: 100%;
+    }
+}

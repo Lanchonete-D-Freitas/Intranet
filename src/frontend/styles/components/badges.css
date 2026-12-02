@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Etiquetas de status
+   ========================================================================== */
+
+.etiqueta {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.etiqueta-sucesso {
+    background-color: #e4f4ea;
+    color: var(--cor-sucesso);
+}
+
+.etiqueta-atencao {
+    background-color: #fff4d6;
+    color: var(--cor-atencao);
+}
+
+.etiqueta-erro {
+    background-color: #fde8e6;
+    color: var(--cor-erro);
+}
+
+.etiqueta-info {
+    background-color: #e7f1fa;
+    color: var(--cor-info);
+}
+
+.etiqueta-neutro {
+    background-color: #eeeeee;
+    color: #555555;
+}

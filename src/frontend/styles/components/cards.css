@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Cartões e indicadores
+   Superfícies, cabeçalhos de cartão, métricas e indicadores de status.
+   ========================================================================== */
+
+.cartao {
+    min-width: 0;
+    background-color: var(--cor-superficie);
+    border-radius: var(--raio-cartao);
+    box-shadow: var(--sombra-cartao);
+    padding: 18px;
+}
+
+.cartao-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.cartao-corpo {
+    padding-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Métricas
+   -------------------------------------------------------------------------- */
+
+#metricas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#metricas.estado-largo {
+    grid-column: 1 / -1;
+}
+
+.metrica {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 118px;
+}
+
+.metica-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cor-texto-suave);
+}
+
+.icone-metrica {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(229, 196, 107, 0.25);
+    color: var(--cor-primaria);
+}
+
+.metica-valor {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.metrica-erro {
+    grid-column: 1 / -1;
+    padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Indicadores de logística/serviço
+   -------------------------------------------------------------------------- */
+
+.indicadores-logistica {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.indicadores-logistica div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--cor-fundo);
+}
+
+.indicadores-logistica span {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+.indicadores-logistica strong {
+    color: var(--cor-primaria);
+    font-size: 16px;
+}
+
+.indicador-servico {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.indicador-sucesso {
+    background-color: var(--cor-sucesso);
+}
+
+.indicador-atencao {
+    background-color: var(--cor-atencao);
+}
+
+.indicador-erro {
+    background-color: var(--cor-erro);
+}
+
+@media (max-width: 1180px) {
+    #metricas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .indicadores-logistica {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    #metricas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cartao-cabecalho {
+        flex-direction: column;
+    }
+}

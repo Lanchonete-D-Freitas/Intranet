@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Tabelas e paginação
+   ========================================================================== */
+
+.tabela-responsiva {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+    padding: 11px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+    white-space: nowrap;
+}
+
+.tabela th {
+    color: var(--cor-primaria);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tabela tbody tr:hover {
+    background-color: rgba(229, 196, 107, 0.12);
+}
+
+.acoes-tabela {
+    display: flex;
+    gap: 4px;
+}
+
+.paginacao-container:not(:empty) {
+    padding-top: 14px;
+}
+
+.paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--cor-texto-suave);
+}
+
+.paginacao-botoes {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 640px) {
+    .paginacao {
+        justify-content: center;
+    }
+}

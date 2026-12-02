@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Gráficos SVG
+   ========================================================================== */
+
+.grafico-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.grafico-container svg {
+    display: block;
+    width: 100%;
+    min-width: 420px;
+    height: auto;
+}
+
+.grafico-eixo {
+    stroke: #cccccc;
+    stroke-width: 1;
+}
+
+.grafico-linha {
+    fill: none;
+    stroke: var(--cor-destaque);
+    stroke-width: 3;
+}
+
+.grafico-ponto {
+    fill: var(--cor-primaria);
+    stroke: var(--cor-destaque);
+    stroke-width: 2;
+}
+
+.grafico-etiqueta {
+    fill: var(--cor-texto-suave);
+    font-size: 12px;
+}

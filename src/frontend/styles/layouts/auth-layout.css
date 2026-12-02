@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Layout das páginas de autenticação
+   Compartilhado por login e cadastro de novo usuário.
+   ========================================================================== */
+
+#body_login {
+    display: block;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+#body_login .marca-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#body_login .marca-auth i {
+    color: var(--cor-destaque);
+    font-size: 18px;
+}
+
+#body_login header nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 auto;
+    gap: 8px;
+}
+
+#selecionado,
+#nao_selecionado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#selecionado {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
+
+#nao_selecionado {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+}
+
+#nao_selecionado:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--cor-destaque);
+}
+
+#body_login .auth-conteudo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* A superfície, o raio e a sombra vêm de .cartao (components/cards.css). */
+#body_login .moldura {
+    width: min(460px, 100%);
+}
+
+#body_login .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#body_login .campo-senha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#body_login .campo-senha .campo {
+    flex: 1;
+    min-width: 0;
+}
+
+#body_login #showpass {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 18px;
+}

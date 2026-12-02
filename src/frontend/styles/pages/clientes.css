@@ -1,0 +1,100 @@
+/* Estilos do módulo de gestão de clientes.
+   Reaproveita os componentes e tokens globais. */
+
+#main-clientes,
+#main-cadastro-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+#main-clientes .grade-filtros {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+#main-clientes .tabela small {
+    display: block;
+    margin-top: 2px;
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+#main-clientes .acoes-tabela {
+    display: flex;
+    gap: 4px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+.breadcrumb-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--cor-primaria);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+.breadcrumb-voltar:hover {
+    color: var(--cor-destaque);
+}
+
+.grade-formulario-cliente {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.campo-obrigatorio {
+    color: var(--cor-erro);
+    font-weight: 700;
+}
+
+.erros-formulario {
+    margin-top: 12px;
+}
+
+.erros-formulario:empty {
+    display: none;
+}
+
+.acoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.campo-invalido {
+    border-color: var(--cor-erro) !important;
+    background-color: #fff8f7;
+}
+
+.mensagem-campo-erro {
+    color: var(--cor-erro);
+    font-size: 12px;
+}
+
+@media (max-width: 640px) {
+    .grade-formulario-cliente {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acoes-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-formulario .botao {
+        width: 100%;
+    }
+}

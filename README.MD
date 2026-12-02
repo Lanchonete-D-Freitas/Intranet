@@ -101,69 +101,109 @@ intranet/
 ├── .vscode/
 │   └── launch.json
 │
-├── DataBase/
-│   └── init.sql
+├── src/
+│   ├── DataBase/
+│   │   └── init.sql
+│   │
+│   └── frontend/
+│       ├── assets/
+│       │   ├── fonts/
+│       │   └── imagens/
+│       │
+│       ├── html/
+│       │   ├── config/
+│       │   │   ├── aparencia-usabilidade.html
+│       │   │   ├── empresa-documentos.html
+│       │   │   ├── notificacoes.html
+│       │   │   ├── perfil-conta.html
+│       │   │   ├── regras-operacionais.html
+│       │   │   └── usuarios-sistema.html
+│       │   ├── clientes.html
+│       │   ├── config.html
+│       │   ├── estoque.html
+│       │   ├── home.html
+│       │   ├── login.html
+│       │   ├── new_user.html
+│       │   ├── novo_pedido.html
+│       │   ├── pedidos.html
+│       │   ├── perfil.html
+│       │   └── relatorios.html
+│       │
+│       ├── scripts/
+│       │   ├── commons/
+│       │   │   ├── api.js
+│       │   │   ├── constants.js
+│       │   │   ├── forms.js
+│       │   │   ├── layout.js
+│       │   │   ├── services.js
+│       │   │   ├── storage.js
+│       │   │   ├── store.js
+│       │   │   ├── ui.js
+│       │   │   └── utils.js
+│       │   │
+│       │   └── pages/
+│       │       ├── auth/
+│       │       ├── clientes/
+│       │       ├── config/
+│       │       ├── estoque/
+│       │       ├── home/
+│       │       ├── pedidos/
+│       │       └── relatorios/
+│       │
+│       └── styles/
+│           ├── global.css
+│           ├── components/
+│           ├── layouts/
+│           └── pages/
 │
-├── frontend/
-│   │
-│   ├── styles/
-│   │   ├── dashboard.css
-│   │   ├── gestao-pedidos.css
-│   │   ├── home.css
-│   │   ├── login.css
-│   │   ├── new_user.css
-│   │   └── pedidos.css
-│   │
-│   ├── html/
-│   │   ├── home.html
-│   │   ├── login.html
-│   │   ├── new_user.html
-│   │   ├── novo_pedido.html
-│   │   ├── pedidos.html
-│   │   └── perfil.html
-│   │
-│   ├── imagens/
-│   │
-│   └── scripts/
-│
-└── readme.txt
+└── README.MD
 ```
 
 ---
 
 ## 🗂️ Organização das pastas
 
-### 🎨 `frontend/styles/`
+### 🎨 `src/frontend/styles/`
 
-Contém os arquivos responsáveis pela estilização das páginas do sistema.
+Organiza a estilização em camadas, evitando regras duplicadas entre páginas:
 
-- `dashboard.css` → estilos do painel
-- `gestao-pedidos.css` → estilos da gestão de pedidos
-- `home.css` → estilos da página inicial
-- `login.css` → estilos da tela de login
-- `new_user.css` → estilos do cadastro de usuário
-- `pedidos.css` → estilos da página de pedidos
+- `global.css` → tokens, reset, tipografia e utilitários compartilhados;
+- `layouts/` → estrutura das telas (`app-layout.css`, `app-header.css`, `page-layout.css` e `auth-layout.css`);
+- `components/` → componentes reutilizáveis (`buttons`, `forms`, `cards`, `lists`, `tables`, `badges`, `alerts`, `states`, `modals` e `charts`);
+- `pages/` → estilos específicos de cada página, sem repetir o que já está em `layouts` ou `components`.
 
-### 🌐 `frontend/html/`
+### 🌐 `src/frontend/html/`
 
 Contém as páginas HTML da aplicação.
 
-- `home.html` → página inicial
+- `home.html` → página inicial e dashboard
 - `login.html` → tela de login
 - `new_user.html` → cadastro de usuário
-- `novo_pedido.html` → criação de novo pedido
 - `pedidos.html` → consulta e gerenciamento de pedidos
+- `novo_pedido.html` → criação de novo pedido
+- `estoque.html` → controle de estoque
+- `clientes.html` → gestão de clientes
+- `relatorios.html` → relatórios
+- `config.html` → página inicial de Configurações, com acesso às seções
+- `config/` → micropáginas independentes de Configurações (`perfil-conta`, `aparencia-usabilidade`, `notificacoes`, `regras-operacionais`, `empresa-documentos` e `usuarios-sistema`)
 - `perfil.html` → perfil do usuário
 
-### ⚡ `frontend/scripts/`
+### ⚡ `src/frontend/scripts/`
 
-Diretório destinado aos scripts JavaScript responsáveis pelas interações e funcionalidades do sistema.
+Os scripts são divididos por responsabilidade:
 
-### 🖼️ `frontend/imagens/`
+- `commons/` → módulos compartilhados de API, armazenamento, layout, serviços, estado, interface e utilitários;
+- `pages/` → código específico de cada página, organizado por funcionalidade (`auth`, `home`, `pedidos`, `estoque`, `clientes`, `config` e `relatorios`).
 
-Armazena as imagens utilizadas na interface da Intranet.
+No módulo `pages/config/`, `config.js` inicializa a página inicial de Configurações e `pagina.js` é a entrada compartilhada das micropáginas. Os módulos `perfil`, `seguranca`, `preferencias`, `operacao`, `sistema` e `edicao` atuam apenas nos elementos presentes em cada página.
 
-### 🗄️ `DataBase/`
+As páginas internas usam **JavaScript ES Modules**. As telas de autenticação mantêm um script clássico compartilhado porque seus formulários utilizam handlers inline.
+
+### 🖼️ `src/frontend/assets/`
+
+Armazena as fontes e imagens utilizadas na interface da Intranet.
+
+### 🗄️ `src/DataBase/`
 
 Contém os arquivos relacionados ao banco de dados.
 
@@ -196,7 +236,7 @@ intranet/
 Abra os arquivos HTML presentes em:
 
 ```text
-frontend/html/
+src/frontend/html/
 ```
 
 Para uma experiência de desenvolvimento mais adequada, recomenda-se utilizar uma extensão como **Live Server** no Visual Studio Code.
@@ -206,7 +246,7 @@ Para uma experiência de desenvolvimento mais adequada, recomenda-se utilizar um
 O script inicial do banco está disponível em:
 
 ```text
-DataBase/init.sql
+src/DataBase/init.sql
 ```
 
 O back-end em Java será integrado posteriormente ao front-end e ao banco de dados.

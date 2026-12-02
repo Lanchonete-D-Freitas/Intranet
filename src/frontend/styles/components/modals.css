@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Modais
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(22, 33, 62, 0.6);
+    z-index: 2000;
+}
+
+.modal-aberto {
+    overflow: hidden;
+}
+
+.modal {
+    width: min(620px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: var(--raio-cartao);
+    background-color: var(--cor-superficie);
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal-corpo {
+    padding: 20px;
+}
+
+.acoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}

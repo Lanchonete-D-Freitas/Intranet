@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.botao:hover:not(:disabled) {
+    filter: brightness(0.95);
+}
+
+.botao:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.botao-destaque {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
+
+.botao-secundario {
+    background-color: transparent;
+    border: 1px solid var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.botao-pequeno {
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.botao-bloco {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.botao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--cor-primaria);
+    cursor: pointer;
+}
+
+.botao-icone:hover {
+    background-color: rgba(22, 33, 62, 0.08);
+}
+
+.botao-perigo:hover {
+    color: var(--cor-erro);
+}
+
+.botao.carregando {
+    opacity: 0.7;
+}

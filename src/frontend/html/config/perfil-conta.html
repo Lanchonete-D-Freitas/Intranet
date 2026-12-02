@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil e Conta | Lanchonete D'Freitas</title>
+    <link rel="stylesheet" href="../../styles/global.css">
+    <link rel="stylesheet" href="../../styles/layouts/app-layout.css">
+    <link rel="stylesheet" href="../../styles/layouts/app-header.css">
+    <link rel="stylesheet" href="../../styles/layouts/page-layout.css">
+    <link rel="stylesheet" href="../../styles/components/buttons.css">
+    <link rel="stylesheet" href="../../styles/components/forms.css">
+    <link rel="stylesheet" href="../../styles/components/cards.css">
+    <link rel="stylesheet" href="../../styles/components/lists.css">
+    <link rel="stylesheet" href="../../styles/components/tables.css">
+    <link rel="stylesheet" href="../../styles/components/badges.css">
+    <link rel="stylesheet" href="../../styles/components/alerts.css">
+    <link rel="stylesheet" href="../../styles/components/states.css">
+    <link rel="stylesheet" href="../../styles/components/modals.css">
+    <link rel="stylesheet" href="../../styles/components/charts.css">
+    <link rel="stylesheet" href="../../styles/pages/config.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" type="image/x-icon" href="../../assets/imagens/magagu.png">
+</head>
+<body>
+    <div id="app">
+        <div id="dashboard-layout">
+            <div id="sidebar-overlay" class="sidebar-overlay" hidden aria-hidden="true"></div>
+
+            <aside id="sidebar" aria-label="Menu principal">
+                <div id="menu">
+                    <nav id="menu-nav">
+                        <button
+                            id="botao-menu"
+                            class="botao-menu"
+                            type="button"
+                            aria-controls="menu-nav"
+                            aria-expanded="false"
+                            aria-label="Expandir menu"
+                        >
+                            <i id="sandwich" class="fa-solid fa-bars" aria-hidden="true"></i>
+                        </button>
+                        <div class="marca-sidebar">
+                            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                            <span>Lanchonete D'Freitas</span>
+                        </div>
+                        <ul id="ul_">
+                            <li>
+                                <a href="../home.html" data-item-menu="home" data-tooltip="Home Page" aria-label="Home Page">
+                                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                                    <span>Home Page</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../pedidos.html" data-item-menu="pedidos" data-tooltip="Pedidos" aria-label="Pedidos">
+                                    <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                                    <span>Pedidos</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../estoque.html" data-item-menu="estoque" data-tooltip="Estoque" aria-label="Estoque">
+                                    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                                    <span>Estoque</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../clientes.html" data-item-menu="clientes" data-tooltip="Clientes" aria-label="Clientes">
+                                    <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                    <span>Clientes</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../relatorios.html" data-item-menu="relatorios" data-tooltip="Relatórios" aria-label="Relatórios">
+                                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+                                    <span>Relatórios</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../config.html" data-item-menu="configuracoes" data-tooltip="Config." aria-label="Config." aria-current="page">
+                                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                                    <span>Config.</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../login.html" data-item-menu="sair" data-tooltip="Sair" aria-label="Sair">
+                                    <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                                    <span>Sair</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <div id="conteudo">
+                <header id="header-home">
+                    <div class="elementos_esquerda">
+                        <span class="marca-header">Lanchonete D'Freitas</span>
+                    </div>
+
+                    <div class="elementos_centrais">
+                        <label class="sr-only" for="pesquisa-global">Pesquisar</label>
+                        <input
+                            class="barra_pesquisa"
+                            id="pesquisa-global"
+                            type="search"
+                            placeholder="Pesquisar (Ctrl+K)"
+                            autocomplete="off"
+                        >
+                        <button id="search" type="button" aria-label="Pesquisar">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="elementos_direita">
+                        <div id="indicador-conexao" class="indicador-conexao" role="status">
+                            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                            <span>Conectado</span>
+                        </div>
+
+                        <div class="area-notificacoes">
+                            <button
+                                id="botao-notificacoes"
+                                class="botao-icone"
+                                type="button"
+                                aria-label="Notificações"
+                                aria-expanded="false"
+                                aria-controls="painel-notificacoes"
+                            >
+                                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                                <span class="badge">0</span>
+                            </button>
+                            <div id="painel-notificacoes" class="painel-notificacoes" hidden>
+                                <strong>Notificações</strong>
+                                <p>Nenhuma notificação disponível.</p>
+                            </div>
+                        </div>
+
+                        <a class="link-perfil" href="../perfil.html">
+                            <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                            <span>Olá, usuário</span>
+                        </a>
+                    </div>
+                </header>
+
+                <div class="conteudo-interno">
+                    <div id="dashboard-header" class="dashboard-header">
+                        <div>
+                            <h1>Perfil e Conta</h1>
+                            <p>Dados pessoais, senha e sessões de acesso.</p>
+                        </div>
+                        <div class="linha-acoes config-acoes-globais">
+                            <button id="btn-restaurar-config" class="botao botao-secundario" type="button" hidden>
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Restaurar alterações
+                            </button>
+                            <button id="btn-salvar-config" class="botao botao-destaque" type="button" hidden>
+                                <i class="fa-solid fa-check" aria-hidden="true"></i> Salvar alterações
+                            </button>
+                        </div>
+                    </div>
+
+                    <main id="config-page">
+                        <div class="config-layout config-layout-pagina">
+                            <div id="config-conteudo" class="config-conteudo">
+                                <div class="config-barra-secao">
+                                    <a class="botao botao-secundario" href="../config.html">
+                                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar às opções
+                                    </a>
+                                    <span class="config-secao-atual">Seção selecionada: <strong>Perfil e Conta</strong></span>
+                                </div>
+
+                                <section id="painel-perfil" class="painel-config" aria-label="Perfil e Conta">
+                                    <div class="cartao">
+                                        <div class="cartao-cabecalho">
+                                            <div>
+                                                <h2>Dados Pessoais</h2>
+                                                <p>Informações da conta utilizada nesta intranet.</p>
+                                            </div>
+                                            <span class="etiqueta etiqueta-neutro">Somente neste navegador</span>
+                                        </div>
+                                        <div class="cartao-corpo">
+                                            <div class="perfil-topo">
+                                                <div class="avatar-area">
+                                                    <div class="avatar-frame">
+                                                        <img id="foto-perfil" alt="Foto de perfil" hidden>
+                                                        <i id="avatar-placeholder" class="fa-solid fa-user" aria-hidden="true"></i>
+                                                        <label id="botao-foto" class="avatar-acao" for="foto-input" title="Selecionar foto" hidden>
+                                                            <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                                            <span class="sr-only">Selecionar foto de perfil</span>
+                                                        </label>
+                                                        <input id="foto-input" class="sr-only" type="file" accept="image/*" hidden>
+                                                    </div>
+                                                    <small id="legenda-foto">Foto de perfil</small>
+                                                </div>
+                                                <div>
+                                                    <h3 id="resumo-nome">Usuário da Lanchonete</h3>
+                                                    <p id="resumo-cargo">Operador</p>
+                                                    <p id="resumo-email">usuario@lanchonete.local</p>
+                                                </div>
+                                            </div>
+
+                                            <div id="perfil-visualizacao">
+                                                <dl class="dados-leitura">
+                                                    <div class="dado-item">
+                                                        <dt>Nome completo</dt>
+                                                        <dd id="txt-nome">Usuário da Lanchonete</dd>
+                                                    </div>
+                                                    <div class="dado-item">
+                                                        <dt>Cargo / função</dt>
+                                                        <dd id="txt-cargo">Operador</dd>
+                                                    </div>
+                                                    <div class="dado-item">
+                                                        <dt>E-mail</dt>
+                                                        <dd id="txt-email">usuario@lanchonete.local</dd>
+                                                    </div>
+                                                    <div class="dado-item">
+                                                        <dt>Telefone</dt>
+                                                        <dd id="txt-telefone">(11) 00000-0000</dd>
+                                                    </div>
+                                                </dl>
+                                                <div class="acoes-cartao">
+                                                    <button id="btn-editar-perfil" class="botao botao-destaque" type="button">
+                                                        <i class="fa-solid fa-pen" aria-hidden="true"></i> Editar Perfil
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <form id="form-perfil" class="grade-formulario" hidden novalidate>
+                                                <div class="campo-grupo">
+                                                    <label for="edit-nome">Nome completo</label>
+                                                    <input id="edit-nome" class="campo" type="text" autocomplete="name" required>
+                                                </div>
+                                                <div class="campo-grupo">
+                                                    <label for="edit-cargo">Cargo / função</label>
+                                                    <input id="edit-cargo" class="campo" type="text" autocomplete="organization-title">
+                                                </div>
+                                                <div class="campo-grupo">
+                                                    <label for="edit-email">E-mail</label>
+                                                    <input id="edit-email" class="campo" type="email" autocomplete="email" required>
+                                                </div>
+                                                <div class="campo-grupo">
+                                                    <label for="edit-telefone">Telefone</label>
+                                                    <input id="edit-telefone" class="campo" type="tel" autocomplete="tel">
+                                                </div>
+                                                <div class="campo-grupo campo-largo">
+                                                    <label for="foto-input">Foto de perfil</label>
+                                                    <small id="aviso-foto" class="texto-suave" hidden>
+                                                        Use o ícone de câmera sobre a foto para escolher outra imagem (PNG ou JPG, até 2 MB).
+                                                    </small>
+                                                </div>
+                                                <div class="campo-grupo campo-largo acoes-cartao">
+                                                    <button id="btn-cancelar-perfil" class="botao botao-secundario" type="button">Cancelar</button>
+                                                    <button class="botao botao-destaque" type="submit">
+                                                        <i class="fa-solid fa-check" aria-hidden="true"></i> Salvar Alterações
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="cartao">
+                                        <div class="cartao-cabecalho">
+                                            <div>
+                                                <h2>Alteração de Senha</h2>
+                                                <p>Use uma senha forte com pelo menos 10 caracteres, letras e números.</p>
+                                            </div>
+                                            <span class="etiqueta etiqueta-info">Demonstração</span>
+                                        </div>
+                                        <div class="cartao-corpo">
+                                            <form id="form-senha" class="config-linha-campos" novalidate>
+                                                <div class="campo-grupo">
+                                                    <label for="senha-atual">Senha atual</label>
+                                                    <div class="campo-senha">
+                                                        <input id="senha-atual" class="campo" type="password" placeholder="Senha atual" autocomplete="current-password">
+                                                        <button class="botao-icone" type="button" data-toggle-senha="senha-atual" aria-label="Mostrar senha">
+                                                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="campo-grupo">
+                                                    <label for="senha-nova">Nova senha</label>
+                                                    <div class="campo-senha">
+                                                        <input id="senha-nova" class="campo" type="password" placeholder="Mínimo de 10 caracteres" autocomplete="new-password">
+                                                        <button class="botao-icone" type="button" data-toggle-senha="senha-nova" aria-label="Mostrar senha">
+                                                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="campo-grupo">
+                                                    <label for="senha-confirmar">Confirmar nova senha</label>
+                                                    <div class="campo-senha">
+                                                        <input id="senha-confirmar" class="campo" type="password" placeholder="Repita a nova senha" autocomplete="new-password">
+                                                        <button class="botao-icone" type="button" data-toggle-senha="senha-confirmar" aria-label="Mostrar senha">
+                                                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div id="forca-senha" class="forca-senha campo-largo" data-nivel="0">
+                                                    <div class="forca-senha-cabecalho">
+                                                        <span>Força da nova senha</span>
+                                                        <strong id="forca-rotulo">Digite uma nova senha</strong>
+                                                    </div>
+                                                    <div class="forca-barras" aria-hidden="true">
+                                                        <span></span><span></span><span></span><span></span>
+                                                    </div>
+                                                </div>
+                                                <div class="campo-grupo campo-largo acoes-cartao">
+                                                    <button class="botao botao-destaque" type="submit">
+                                                        <i class="fa-solid fa-key" aria-hidden="true"></i> Atualizar senha
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="config-grade">
+                                        <div class="cartao">
+                                            <div class="cartao-cabecalho">
+                                                <div>
+                                                    <h2>Autenticação em Duas Etapas</h2>
+                                                    <p>Proteção adicional demonstrativa para o acesso.</p>
+                                                </div>
+                                                <span class="etiqueta etiqueta-sucesso">Ativo</span>
+                                            </div>
+                                            <div class="cartao-corpo">
+                                                <div class="linha-config">
+                                                    <div>
+                                                        <strong>Exigir código a cada login</strong>
+                                                        <small>Sem envio real de códigos nesta demonstração.</small>
+                                                    </div>
+                                                    <label class="interruptor">
+                                                        <input id="twofa-ativo" type="checkbox" checked aria-label="Exigir código a cada login">
+                                                        <span class="trilha"></span>
+                                                    </label>
+                                                </div>
+                                                <div class="linha-config">
+                                                    <div>
+                                                        <strong>Chave de demonstração</strong>
+                                                        <small>Identificador local: demo-2fa-local</small>
+                                                    </div>
+                                                    <button id="btn-copiar-chave" class="botao botao-pequeno botao-secundario" type="button">Copiar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="cartao">
+                                            <div class="cartao-cabecalho">
+                                                <div>
+                                                    <h2>Sessões Ativas</h2>
+                                                    <p>Dispositivos com acesso simulado à conta.</p>
+                                                </div>
+                                                <button id="btn-encerrar-outras" class="botao botao-pequeno botao-secundario" type="button">Encerrar outras</button>
+                                            </div>
+                                            <div class="cartao-corpo">
+                                                <div id="lista-sessoes" class="lista-sessoes">
+                                                    <div class="sessao-item" data-sessao data-atual="true">
+                                                        <div class="sessao-info">
+                                                            <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                                                            <div>
+                                                                <strong>Navegador atual</strong>
+                                                                <small>Este dispositivo</small>
+                                                            </div>
+                                                        </div>
+                                                        <span class="etiqueta etiqueta-sucesso">Atual</span>
+                                                    </div>
+                                                    <div class="sessao-item" data-sessao>
+                                                        <div class="sessao-info">
+                                                            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                                                            <div>
+                                                                <strong>Celular • Safari</strong>
+                                                                <small>Acesso simulado há 3 horas</small>
+                                                            </div>
+                                                        </div>
+                                                        <button class="botao botao-pequeno botao-secundario botao-perigo" type="button" data-encerrar-sessao>Encerrar</button>
+                                                    </div>
+                                                    <div class="sessao-item" data-sessao>
+                                                        <div class="sessao-info">
+                                                            <i class="fa-solid fa-desktop" aria-hidden="true"></i>
+                                                            <div>
+                                                                <strong>Notebook • Firefox</strong>
+                                                                <small>Acesso simulado ontem</small>
+                                                            </div>
+                                                        </div>
+                                                        <button class="botao botao-pequeno botao-secundario botao-perigo" type="button" data-encerrar-sessao>Encerrar</button>
+                                                    </div>
+                                                </div>
+                                                <div id="sessoes-vazio" class="estado estado-vazio" hidden>
+                                                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                                    <strong>Nenhuma outra sessão ativa</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </section>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="noscript-mensagem">É necessário habilitar o JavaScript para utilizar as configurações.</p>
+    </noscript>
+    <script type="module" src="../../scripts/pages/config/pagina.js"></script>
+</body>
+</html>
