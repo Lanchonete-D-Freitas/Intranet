@@ -1109,7 +1109,7 @@ function mostrarSucesso(mensagem, pendencias) {
                 </div>` : ''}
             <div class="acoes-modal">
                 <button class="botao botao-secundario" type="button" data-acao="fechar">Manter pedido aberto</button>
-                <a class="botao botao-destaque" href="home.html#pedidos">Voltar aos pedidos</a>
+                <a class="botao botao-destaque" href="pedidos.html">Voltar aos pedidos</a>
             </div>`
     });
 }
